@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Mitchel ❤️</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: radial-gradient(circle at top, #ffe6f1, #ffffff);
+      overflow: hidden;
+      padding: 18px 0;
+    }
+
+    .card {
+      width: min(560px, 92vw);
+      background: rgba(255, 255, 255, 0.88);
+      border-radius: 22px;
+      padding: 26px 22px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.15);
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      border: 1px solid rgba(255, 45, 141, 0.18);
+      backdrop-filter: blur(6px);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 45, 141, 0.12);
+      color: #c2185b;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 650;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 8px 0 12px;
+      font-size: 1.7rem;
+    }
+
+    p {
+      font-size: 1.05rem;
+      line-height: 1.5;
+      color: #333;
+      margin: 10px 0;
+    }
+
+    .highlight {
+      color: #d81b60;
+      font-weight: 750;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      padding: 12px 20px;
+      border-radius: 14px;
+      border: none;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      transition: transform 0.12s ease;
+      user-select: none;
+    }
+
+    button:active { transform: scale(0.96); }
+
+    #yesBtn { background: #ff2d8d; color: white; }
+    #noBtn  { background: #222; color: white; position: relative; }
+
+    .result {
+      display: none;
+      margin-top: 18px;
+      font-size: 1.05rem;
+      font-weight: 650;
+      text-align: left;
+      line-height: 1.45;
+      padding: 14px 14px;
+      border-radius: 16px;
+      background: rgba(255, 45, 141, 0.06);
+      border: 1px solid rgba(255, 45, 141, 0.14);
+    }
+
+    .note {
+      margin-top: 14px;
+      font-size: 0.9rem;
+      color: #777;
+    }
+
+    /* Video container */
+    .videoWrap {
+      display: none;
+      margin-top: 14px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(0,0,0,0.10);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.10);
+    }
+
+    video {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: #000;
+    }
+
+    .videoCap {
+      padding: 10px 12px;
+      font-size: 0.95rem;
+      color: #444;
+      background: rgba(255,255,255,0.92);
+      text-align: center;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      background: pink;
+      transform: rotate(45deg);
+      animation: float 5s linear forwards;
+      opacity: 0.85;
+      pointer-events: none;
+      z-index: 1;
+      filter: drop-shadow(0 6px 10px rgba(0,0,0,0.12));
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      background: inherit;
+      border-radius: 50%;
+    }
+    .heart::before { left: -9px; }
+    .heart::after { top: -9px; }
+
+    @keyframes float {
+      from { transform: translateY(0) rotate(45deg); opacity: 1; }
+      to   { transform: translateY(-120vh) rotate(45deg); opacity: 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <div class="badge">💌 For Mitchel</div>
+
+    <h1>Hey Mitchel…</h1>
+
+    <p>
+      I’m really enjoying this <span class="highlight">talking stage</span> with you.
+      You’re easy to talk to, and I keep catching myself smiling for no reason.
+    </p>
+
+    <p>
+      So let me ask you something…
+      <br />
+      <span class="highlight">Do you want us to explore this properly?</span>
+    </p>
+
+    <div class="buttons">
+      <button id="yesBtn">Yes 😌❤️</button>
+      <button id="noBtn">Not yet 😅</button>
+    </div>
+
+    <div class="result" id="resultText"></div>
+
+    <!-- Video appears after she clicks YES -->
+    <div class="videoWrap" id="videoWrap">
+      <video id="loveVideo" controls playsinline preload="metadata">
+        <!-- Put your video in the same folder and name it mitchel.mp4 -->
+        <source src="mitchel.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+      <div class="videoCap">Okay… now watch this 😌💗</div>
+    </div>
+
+    <div class="note">
+      (If “Not yet” starts moving… don’t blame me 😅)
+    </div>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const resultText = document.getElementById("resultText");
+    const videoWrap = document.getElementById("videoWrap");
+    const loveVideo = document.getElementById("loveVideo");
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+
+      const colors = ["#ff2d8d", "#ff5aa5", "#ff4f9a", "#ff77b7"];
+      heart.style.background = colors[Math.floor(Math.random() * colors.length)];
+
+      heart.style.left = Math.random() * window.innerWidth + "px";
+      heart.style.bottom = "-20px";
+      heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }
+
+    // Ambient hearts
+    setInterval(createHeart, 600);
+
+    yesBtn.addEventListener("click", async () => {
+      resultText.style.display = "block";
+      resultText.innerHTML = `
+        🥹❤️ Okay… I’m smiling already.
+        <br/><br/>
+        Let’s make this real:
+        <br/>
+        <span style="color:#d81b60; font-weight:750;">
+          Ice cream date in Westlands? 😝🍦
+        </span>
+        <br/><br/>
+        📍 Westlands, Nairobi
+        <br/>
+        ⏰ This weekend — you choose the time
+        <br/>
+        😉 I’ll handle the ice cream… you bring the smile
+        <br/><br/>
+        <strong>It’s a date?</strong> 😌
+        <br/><br/>
+        <span style="color:#d81b60;">— Victor</span>
+      `;
+
+      // Extra hearts on YES
+      for (let i = 0; i < 40; i++) setTimeout(createHeart, i * 70);
+
+      // Show video
+      videoWrap.style.display = "block";
+
+      // Try to autoplay (may fail on some phones until user taps play)
+      try {
+        loveVideo.muted = true;     // helps autoplay on some browsers
+        await loveVideo.play();
+      } catch (e) {
+        // autoplay blocked – no problem, she can press play
+      }
+
+      // Lock the "Not yet" button
+      noBtn.disabled = true;
+      noBtn.style.opacity = 0.6;
+    });
+
+    // "Not yet" runs away
+    function moveNoButton() {
+      const x = Math.random() * (window.innerWidth - 140);
+      const y = Math.random() * (window.innerHeight - 70);
+      noBtn.style.position = "fixed";
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    noBtn.addEventListener("mouseenter", moveNoButton);
+    noBtn.addEventListener("touchstart", (e) => {
+      e.preventDefault();
+      moveNoButton();
+    });
+  </script>
+
+</body>
+</html>
